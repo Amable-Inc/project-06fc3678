@@ -1,65 +1,148 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+
+interface Job {
+  id: number;
+  title: string;
+  sector: string;
+  monthlySalary: number;
+  experience: string;
+}
+
+const jobsData: Job[] = [
+  { id: 1, title: "Director General (CEO)", sector: "Corporativo", monthlySalary: 35000, experience: "15+ años" },
+  { id: 2, title: "Gerente de Tecnología (CTO)", sector: "Tecnología", monthlySalary: 28000, experience: "10+ años" },
+  { id: 3, title: "Gerente Financiero (CFO)", sector: "Finanzas", monthlySalary: 26000, experience: "10+ años" },
+  { id: 4, title: "Gerente de Operaciones Mineras", sector: "Minería", monthlySalary: 25000, experience: "12+ años" },
+  { id: 5, title: "Cirujano Especialista", sector: "Salud", monthlySalary: 22000, experience: "10+ años" },
+  { id: 6, title: "Arquitecto de Software Senior", sector: "Tecnología", monthlySalary: 18000, experience: "8+ años" },
+  { id: 7, title: "Gerente de Marketing", sector: "Marketing", monthlySalary: 17000, experience: "8+ años" },
+  { id: 8, title: "Ingeniero Petrolero Senior", sector: "Energía", monthlySalary: 16500, experience: "8+ años" },
+  { id: 9, title: "Gerente de Ventas", sector: "Comercial", monthlySalary: 16000, experience: "7+ años" },
+  { id: 10, title: "Abogado Corporativo Senior", sector: "Legal", monthlySalary: 15000, experience: "8+ años" },
+  { id: 11, title: "Data Scientist Senior", sector: "Tecnología", monthlySalary: 14500, experience: "6+ años" },
+  { id: 12, title: "Contador General", sector: "Finanzas", monthlySalary: 13000, experience: "7+ años" },
+  { id: 13, title: "Ingeniero Civil Senior", sector: "Construcción", monthlySalary: 12500, experience: "8+ años" },
+  { id: 14, title: "Gerente de Recursos Humanos", sector: "RRHH", monthlySalary: 12000, experience: "7+ años" },
+  { id: 15, title: "Product Manager Senior", sector: "Tecnología", monthlySalary: 11500, experience: "6+ años" },
+];
 
 export default function Home() {
+  const [sortBy, setSortBy] = useState<"salary" | "experience">("salary");
+
+  const sortedJobs = [...jobsData].sort((a, b) => {
+    if (sortBy === "salary") {
+      return b.monthlySalary - a.monthlySalary;
+    }
+    return 0;
+  });
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+            💼 Trabajos Mejor Pagados en Lima
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Descubre los puestos con mayor remuneración en el mercado laboral de Lima, Perú
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Stats Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 border border-gray-100 dark:border-gray-700">
+            <div className="text-sm font-medium text-gray-500 dark:text-gray-400">Salario Más Alto</div>
+            <div className="text-3xl font-bold text-blue-600 dark:text-blue-400 mt-2">
+              S/ {sortedJobs[0].monthlySalary.toLocaleString()}
+            </div>
+            <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">por mes</div>
+          </div>
+          
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 border border-gray-100 dark:border-gray-700">
+            <div className="text-sm font-medium text-gray-500 dark:text-gray-400">Promedio Top 5</div>
+            <div className="text-3xl font-bold text-green-600 dark:text-green-400 mt-2">
+              S/ {(sortedJobs.slice(0, 5).reduce((acc, job) => acc + job.monthlySalary, 0) / 5).toLocaleString()}
+            </div>
+            <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">por mes</div>
+          </div>
+
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 border border-gray-100 dark:border-gray-700">
+            <div className="text-sm font-medium text-gray-500 dark:text-gray-400">Total Puestos</div>
+            <div className="text-3xl font-bold text-purple-600 dark:text-purple-400 mt-2">
+              {jobsData.length}
+            </div>
+            <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">en el ranking</div>
+          </div>
         </div>
-      </main>
+
+        {/* Jobs Table */}
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden border border-gray-200 dark:border-gray-700">
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
+                <tr>
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
+                    #
+                  </th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
+                    Puesto de Trabajo
+                  </th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
+                    Sector
+                  </th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
+                    Salario Mensual
+                  </th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
+                    Experiencia
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+                {sortedJobs.map((job, index) => (
+                  <tr 
+                    key={job.id}
+                    className="hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors"
+                  >
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white text-sm font-bold">
+                        {index + 1}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="text-sm font-semibold text-gray-900 dark:text-white">
+                        {job.title}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="inline-flex px-3 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+                        {job.sector}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="text-sm font-bold text-green-600 dark:text-green-400">
+                        S/ {job.monthlySalary.toLocaleString()}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-300">
+                      {job.experience}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Footer Note */}
+        <div className="mt-8 text-center text-sm text-gray-500 dark:text-gray-400">
+          <p>* Los salarios son aproximados y pueden variar según la empresa, experiencia y beneficios adicionales.</p>
+          <p className="mt-2">Moneda: Soles Peruanos (S/)</p>
+        </div>
+      </div>
     </div>
   );
 }
